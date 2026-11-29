@@ -21,7 +21,7 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 4 | [Compliance policies](04-compliance.md) | ✅ |
 | 5 | [Configuration profiles](05-configuration-profiles.md) | ✅ |
 | 6 | [Security baselines and endpoint security](06-endpoint-security.md) | ✅ |
-| 7 | Conditional Access with compliance | Planned |
+| 7 | [Conditional Access with compliance](07-conditional-access.md) | ✅ |
 | 8 | App deployment | Planned |
 | 9 | Windows Autopilot | Planned |
 | 10 | Update management | Planned |
