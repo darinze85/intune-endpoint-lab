@@ -30,6 +30,8 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 13 | App protection (MAM) | Planned |
 | 14 | Monitoring and troubleshooting | Planned |
 | 15 | Graph automation | Planned |
+| 16 | Entra SSO for a website (Cloudflare Access) | Planned |
+| 17 | Privileged Identity Management (PIM) | Planned |
 
 ## Skills covered
 
