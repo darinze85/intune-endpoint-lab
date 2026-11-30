@@ -24,7 +24,7 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 7 | [Conditional Access with compliance](07-conditional-access.md) | ✅ |
 | 8 | [App deployment](08-app-deployment.md) | ✅ |
 | 9 | [Windows Autopilot](09-autopilot.md) | ✅ |
-| 10 | Update management | Planned |
+| 10 | [Update management](10-update-management.md) | ✅ |
 | 11 | Scripts and remediations | Planned |
 | 12 | Endpoint Privilege Management | Planned |
 | 13 | App protection (MAM) | Planned |
