@@ -31,7 +31,7 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 14 | Monitoring and troubleshooting | Planned |
 | 15 | Graph automation | Planned |
 
-Identity topics (PIM, SSO, Identity Protection, governance, hybrid identity) are in the companion repo, [entra-identity-lab](https://github.com/).
+Identity topics (PIM, SSO, Identity Protection, governance, hybrid identity) are in the companion repo, [entra-identity-lab](https://github.com/darinze85/entra-identity-lab).
 
 ## Skills covered
 
