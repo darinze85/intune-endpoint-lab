@@ -26,7 +26,7 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 9 | [Windows Autopilot](09-autopilot.md) | ✅ |
 | 10 | [Update management](10-update-management.md) | ✅ |
 | 11 | [Scripts and remediations](11-scripts-and-remediations.md) | ✅ |
-| 12 | Endpoint Privilege Management | In progress |
+| 12 | [Endpoint Privilege Management](12-endpoint-privilege-management.md) | ✅ |
 | 13 | [App protection (MAM)](13-app-protection-mam.md) | ✅ |
 | 14 | Monitoring and troubleshooting | Planned |
 | 15 | Graph automation | Planned |
