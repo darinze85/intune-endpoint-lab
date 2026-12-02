@@ -73,7 +73,7 @@ Tailscale saves these properties under `HKLM\SOFTWARE\Policies\Tailscale`.
 | Setting | Value |
 |---|---|
 | Install command | `msiexec /i "Firefox Setup 161.0.msi" /qn` (pre-filled from the MSI) |
-| Detection | MSI product code (pre-filled) |
+| Detection | MSI product code (pre-filled). *Later replaced with a file rule, see [topic 14](14-monitoring-and-troubleshooting.md)* |
 | Assignment | **Available for enrolled devices** → `UG-Dept-IT` |
 
 The user opens **Company Portal** on the device and clicks **Install**.
@@ -82,7 +82,7 @@ The user opens **Company Portal** on the device and clicks **Install**.
 
 Tailscale, Firefox and the Store apps all update directly from their vendors, so no repackaging is needed for routine updates. The catch is **detection**: Tailscale's original MSI rule matched the product code of version 1.104.7. A self-update often installs an MSI with a new product code, so Intune would decide the Required app was missing and try to reinstall the old version.
 
-**Fix:** switched Tailscale to a version-agnostic **File** rule (`tailscale-ipn.exe` exists). Firefox kept its MSI rule. Its updater patches files in place, and since it's an Available app, Intune never forces a reinstall.
+**Fix:** switched Tailscale to a version-agnostic **File** rule (`tailscale-ipn.exe` exists). Firefox kept its MSI rule at first. Its updater patches files in place, and since it's an Available app, Intune never forces a reinstall. **Update:** in [topic 14](14-monitoring-and-troubleshooting.md) Firefox showed **Failed (0x87D1041C)** on both devices even though it was installed, because the MSI product code no longer matched. It was switched to a file-exists rule on `firefox.exe` as well.
 
 Companies use one of two approaches:
 1. Let apps update themselves and use version-agnostic detection (this lab).

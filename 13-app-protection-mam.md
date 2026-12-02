@@ -83,7 +83,7 @@ Protecting company data on a personal iPhone without enrolling it: an app protec
 
 If the policy had been **On**, this sign-in would have been **blocked**. The phone isn't registered with the lab tenant through Authenticator, so Entra can't verify that the request came from protected Edge. I skipped registration on purpose, because the phone is already registered with my work tenant.
 
-**Selective wipe:** created an app selective wipe request for the test user and the iPhone. It stayed **Pending** while Intune processed Edge's first check-in.
+**Selective wipe:** created an app selective wipe request for the test user and the iPhone. It stayed **Pending** until Edge checked in again (the Intune reporting delay), then showed **Completed**, and the work profile was removed from Edge. The user could sign back in and be protected again.
 
 ## Troubleshooting
 

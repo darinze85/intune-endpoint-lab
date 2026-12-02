@@ -34,7 +34,7 @@ Using the device compliance state from Intune to control access to Microsoft 365
 |---|---|
 | Users | Include **All users** · Exclude `UG-BreakGlass` and the daily admin account |
 | Target resources | All resources |
-| Conditions > Device platforms | **Any device**, with nothing excluded (see troubleshooting) |
+| Conditions > Device platforms | **Any device**, with nothing excluded (see troubleshooting). *By topic 13 the policy again excluded Android, iOS, macOS and Linux, so it enforces on Windows only. See the last troubleshooting row* |
 | Grant | Grant access · **Require device to be marked as compliant** |
 | Enable policy | **Report-only** first, then **On** |
 
@@ -78,6 +78,7 @@ Targeting **directory roles** instead of named users means anyone who's later gi
 | No sign-ins for the test user in the logs | Windows signs in with tokens in the background, which are logged as non-interactive | Checked the **User sign-ins (non-interactive)** tab |
 | Mac sign-in showed **Not applicable** in report-only | The policy's **Device platforms** condition read "Any device" in the summary, but its **Exclude** tab listed Android, iOS, macOS and Linux | Opened **Conditions > Device platforms**, cleared the exclusions, and saved. What If then showed the policy applying to macOS |
 | What If returned **Will not apply** with the reason **Device platform** | The same platform exclusion | Same fix. What If's skip reason pointed straight at it |
+| Later (topic 13) the policy again listed **Android, iOS, macOS and Linux** as excluded | Not confirmed. The most likely cause is the **report-only** warning, whose default option is *"Exclude device platforms macOS, iOS, Android, and Linux from this policy"*, which is applied when a policy is switched to report-only | Left as is: the policy enforces on Windows and doesn't block unenrolled phones. After switching any policy to report-only, check **Conditions > Device platforms** |
 | Policy couldn't be switched to **On** | Security defaults were still on | Turned off security defaults |
 | Couldn't find Exchange Online in What If's app list | Searching "Exchange" brought up **Exchange RBAC**, an admin app | Used **Microsoft Graph** instead. The policies target all resources, so any app works for the test |
 | An enforced sign-in didn't show up in the logs right away | Sign-in logs can take 10–15 minutes to appear | Used **What If** for an immediate answer and checked the logs later |
