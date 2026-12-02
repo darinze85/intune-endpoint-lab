@@ -28,7 +28,7 @@ A hands-on Microsoft Intune lab I built in a personal Microsoft 365 tenant to le
 | 11 | [Scripts and remediations](11-scripts-and-remediations.md) | ✅ |
 | 12 | [Endpoint Privilege Management](12-endpoint-privilege-management.md) | ✅ |
 | 13 | [App protection (MAM)](13-app-protection-mam.md) | ✅ |
-| 14 | Monitoring and troubleshooting | Planned |
+| 14 | [Monitoring and troubleshooting](14-monitoring-and-troubleshooting.md) | ✅ |
 | 15 | Graph automation | Planned |
 
 Identity topics (PIM, SSO, Identity Protection, governance, hybrid identity) are in the companion repo, [entra-identity-lab](https://github.com/darinze85/entra-identity-lab).
