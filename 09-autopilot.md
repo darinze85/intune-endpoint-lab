@@ -123,7 +123,7 @@ Added **Company Portal** (Microsoft Store app) as **Required** for `DG-Windows-C
   Get-BitLockerVolume -MountPoint C: | Select-Object VolumeStatus, ProtectionStatus, KeyProtector
   ```
   `FullyEncrypted` · ProtectionStatus **On** · `{Tpm, RecoveryPassword}`. The recovery key showed under **LAB-19995 > Tools > BitLocker recovery keys** after a key rotation (see troubleshooting).
-- **Compliance:** *pending at the time of writing*. The encryption result had not yet updated after the fix.
+- **Compliance:** *pending at the time of writing*. The encryption result had not yet updated after the fix. **Update:** by [topic 14](14-monitoring-and-troubleshooting.md) the VM was noncompliant again. `manage-bde` showed 100% encrypted with protection Off and only a recovery password protector, and the cause was found and fixed there. After that, `CP-Windows-Baseline` showed all settings Compliant and the recovery key was present in Entra.
 
 ## Troubleshooting
 
@@ -141,7 +141,7 @@ Added **Company Portal** (Microsoft Store app) as **Required** for `DG-Windows-C
 | Checkpoint of the running VM stuck at 86% | A running checkpoint saves all 8 GB of memory | Shut the VM down first; the checkpoint then finished instantly |
 | Drive encrypted, but protection Off and the device noncompliant | Automatic device encryption had left the key unprotected | `ES-BitLocker-Lab` added the TPM and recovery password protectors and turned protection on |
 | Protection On, but "No BitLocker recovery key found"; compliance error `2016281112` (`0x87D1FDE8`, Remediation failed) | Activation completed without escrowing the key | **LAB-19995 > Secure > BitLocker key rotation** (it's under *Secure* in the newer layout, not Remote actions). Fallback: `BackupToAAD-BitLockerKeyProtector` on the device |
-| Daniel could elevate with a simple Yes/No prompt on the VM | *Open item:* the profile was set to Standard, so daniel is probably getting local admin another way (for example an Entra role or the Entra "registering user is a local admin" device setting) | To be investigated |
+| Daniel could elevate with a simple Yes/No prompt on the VM | The profile was set to Standard, but daniel held the **Global Administrator** role, which automatically makes a user a local admin on every Entra-joined device | Removed the role. After a restart he was a standard user (see [topic 12](12-endpoint-privilege-management.md)) |
 | Repeated syncs didn't update compliance | Syncing too often gets throttled; compliance updates over one or two check-ins | Stopped syncing and waited |
 
 ## Takeaways
